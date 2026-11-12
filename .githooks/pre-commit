@@ -1,10 +1,16 @@
 #!/usr/bin/env bash
-# Auto-bumps VERSION on every commit: YYYYMM.NNNN. NNNN resets to 0001 the
-# first commit of a new month and otherwise goes up by 1. The service worker
-# cache is keyed on VERSION, so each deploy refreshes installed copies.
+# Auto-bumps VERSION on every commit: YYYYMM.NNNN, where NNNN resets to
+# 0001 the first time a new month sees a commit and otherwise increments
+# by 1 (2026-08-21: "EVERY commit needs to append the last digit" - this
+# is that, made automatic so it can't be forgotten by anyone committing
+# to this repo, human or AI).
 #
-# One-time setup per clone (Git only looks in .git/hooks by default, so point
-# it here once):
+# Standard convention across every app this team builds going forward -
+# see Perry's memory note (feedback_version_scheme) for the full spec if
+# porting this hook to a new project.
+#
+# One-time setup per clone (this file lives in the repo but Git only
+# looks in .git/hooks by default, so it has to be pointed here once):
 #   git config core.hooksPath .githooks
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
